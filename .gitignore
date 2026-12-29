@@ -1,0 +1,43 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencies & build outputs
+node_modules
+dist
+dist-ssr
+release
+*.asar
+*.exe
+*.rar
+*.zip
+!public/**
+
+# Environment & private configuration
+*.local
+.env
+.env.*
+!.env.example
+cloud-config.json
+!cloud-config.example.json
+
+# Non-OSS / large local media library assets
+assets/library/
+
+# Editor & tool directories
+.vscode/*
+!.vscode/extensions.json
+.vs
+.idea
+.gemini
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

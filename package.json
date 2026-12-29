@@ -1,0 +1,86 @@
+{
+  "name": "wispflow",
+  "productName": "WispFlow",
+  "description": "WispFlow Video Studio",
+  "author": "Wispdom",
+  "private": true,
+  "version": "1.1.5",
+  "license": "MIT",
+  "main": "electron.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "desktop": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron electron.cjs\"",
+    "build": "vite build",
+    "keygen": "node keygen.cjs",
+    "pack:portable": "vite build && electron-builder --win portable",
+    "pack:setup": "vite build && electron-builder --win nsis",
+    "pack:all": "vite build && electron-builder --win portable nsis",
+    "pack": "vite build && electron-builder --win portable",
+    "lint": "oxlint",
+    "test": "node --test \"tests/*.test.*\""
+  },
+  "build": {
+    "appId": "com.wispflow.studio",
+    "productName": "WispFlow Studio",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "package.json",
+      "dist/**/*",
+      "electron.cjs",
+      "preload.cjs",
+      "render-engine.cjs",
+      "license-manager.cjs",
+      "transcribe-worker.cjs",
+      "update-verifier.cjs",
+      "ipc-security.cjs",
+      "ffmpeg-resolver.cjs",
+      "assets/**/*",
+      "!assets/library/**",
+      "!.env",
+      "!.env.*",
+      "!cloud-config.json",
+      "!release/**"
+    ],
+    "asarUnpack": [],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "WispFlow Studio"
+    },
+    "portable": {
+      "artifactName": "${productName} Portable ${version}.${ext}"
+    },
+    "asar": true
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.4.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "lucide-react": "^1.59.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@vitejs/plugin-react": "^6.1.1",
+    "concurrently": "^10.0.6",
+    "electron": "^44.9.0",
+    "electron-builder": "^26.18.0",
+    "oxlint": "^1.81.0",
+    "vite": "^8.3.0",
+    "wait-on": "^9.5.1"
+  }
+}
